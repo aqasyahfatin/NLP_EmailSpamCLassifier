@@ -55,15 +55,20 @@ Due to GitHub file size limits (>100 MB per file), raw and cleaned dataset files
 ## Project Structure & Reproducibility
 
 ### Repository Structure
-```text
-├── Data_Cleaning.ipynb      # Merges & cleans 4 raw CSVs -> cleaned_email_dataset.csv
-├── Modelling.ipynb          # Trains TF-IDF + LinearSVC -> exports pkl artifacts
-├── app.py                   # Streamlit dashboard using exported models
-├── requirements.txt         # Python dependency requirements
-├── tfidf_vectorizer.pkl     # Pre-trained TF-IDF vectorizer artifact
-└── email_model.pkl          # Pre-trained calibrated LinearSVC model artifact
+```
+email-risk-classifier/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── notebooks/
+│   ├── 1_data_cleaning.ipynb
+│   ├── 2_modelling.ipynb
+└── src/
+    └── 3_app.py/
+```
+
 Quick Start
-Bash
+  ```Bash
 # 1. Clone repository & install dependencies
 git clone <your-repository-url>
 cd email-risk-classifier
@@ -72,3 +77,4 @@ pip install -r requirements.txt
 # 2. Launch interactive Streamlit Risk Assessment Dashboard
 streamlit run app.py
 Note: To retrain from scratch, download the 4 raw datasets from Kaggle into the project root and run Data_Cleaning.ipynb followed by Modelling.ipynb.
+  ```
